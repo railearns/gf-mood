@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Hug for Yaya 🤗</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --warm1: #ff8c69;
+  --warm2: #ffb347;
+  --warm3: #ff6b8a;
+  --cream: #fff8f0;
+  --deep: #3d1c00;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 40%, #ffe0c8 0%, #ffd0e8 50%, #ffc8d8 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Soft bokeh circles in bg */
+.bokeh {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  opacity: 0.35;
+  animation: bokehDrift ease-in-out infinite;
+}
+@keyframes bokehDrift {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(20px,-30px) scale(1.1); }
+}
+
+.hug-count-wrap {
+  position: absolute;
+  top: 28px;
+  text-align: center;
+}
+.hug-count-label {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(61,28,0,0.45);
+  font-weight: 700;
+}
+.hug-count {
+  font-family: 'Baloo 2', cursive;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--warm1);
+  text-shadow: 0 2px 8px rgba(255,140,105,0.25);
+  line-height: 1;
+}
+
+.card {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(20px);
+  border-radius: 32px;
+  padding: 52px 56px 44px;
+  text-align: center;
+  box-shadow:
+    0 24px 80px rgba(255,107,138,0.15),
+    0 2px 8px rgba(255,140,105,0.1),
+    inset 0 0 0 1.5px rgba(255,255,255,0.8);
+  max-width: 400px;
+  width: 90vw;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--deep);
+  margin-bottom: 6px;
+}
+.subtitle {
+  font-size: 0.95rem;
+  color: rgba(61,28,0,0.5);
+  margin-bottom: 36px;
+  line-height: 1.5;
+}
+
+/* THE HUG BUTTON */
+.hug-btn-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+/* Ripple rings */
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid rgba(255,140,105,0.4);
+  animation: ringPulse 2.5s ease-out infinite;
+  pointer-events: none;
+}
+.ring:nth-child(1) { width: 130px; height: 130px; animation-delay: 0s; }
+.ring:nth-child(2) { width: 130px; height: 130px; animation-delay: 0.6s; }
+.ring:nth-child(3) { width: 130px; height: 130px; animation-delay: 1.2s; }
+@keyframes ringPulse {
+  0%   { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.ring.active {
+  animation: ringBurst 0.8s ease-out forwards;
+}
+@keyframes ringBurst {
+  0%   { transform: scale(1); opacity: 1; border-color: rgba(255,107,138,0.8); }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+.hug-btn {
+  position: relative;
+  z-index: 2;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--warm1), var(--warm3));
+  font-size: 3.5rem;
+  cursor: pointer;
+  box-shadow:
+    0 12px 40px rgba(255,107,138,0.4),
+    0 4px 12px rgba(255,140,105,0.3),
+    inset 0 2px 6px rgba(255,255,255,0.3);
+  transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.15s;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.hug-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 20px 60px rgba(255,107,138,0.5), 0 4px 12px rgba(255,140,105,0.3);
+}
+.hug-btn:active {
+  transform: scale(0.93);
+}
+.hug-btn.squish {
+  animation: squish 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes squish {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(0.85) rotate(-5deg); }
+  70%  { transform: scale(1.15) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.msg-area {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.msg {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--deep);
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  text-align: center;
+}
+.msg.show { opacity: 1; transform: translateY(0); }
+
+.hint {
+  font-size: 0.78rem;
+  color: rgba(61,28,0,0.35);
+  margin-top: 16px;
+  font-style: italic;
+}
+
+/* Floating emojis */
+.floaty {
+  position: fixed;
+  font-size: 2rem;
+  pointer-events: none;
+  z-index: 10;
+  animation: floatAway 2s ease-out forwards;
+}
+@keyframes floatAway {
+  0%   { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-200px) scale(1.5) rotate(20deg); }
+}
+
+/* Warmth overlay flash */
+#warmFlash {
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255,200,150,0.5), transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+  transition: opacity 0.1s;
+}
+#warmFlash.flash { opacity: 1; }
+
+canvas#hugCanvas {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+</style>
+</head>
+<body>
+
+<canvas id="hugCanvas"></canvas>
+<div id="warmFlash"></div>
+
+<!-- Bokeh -->
+<div class="bokeh" style="width:300px;height:300px;background:#ffb347;top:-80px;left:-80px;animation-duration:7s;"></div>
+<div class="bokeh" style="width:200px;height:200px;background:#ff6b8a;bottom:-60px;right:-40px;animation-duration:9s;animation-delay:2s;"></div>
+<div class="bokeh" style="width:180px;height:180px;background:#ff8c69;top:30%;left:-60px;animation-duration:6s;animation-delay:1s;"></div>
+
+<div class="hug-count-wrap">
+  <div class="hug-count-label">Hugs sent</div>
+  <div class="hug-count" id="hugCount">0</div>
+</div>
+
+<div class="card">
+  <h1>A Hug for Yaya 🤗</h1>
+  <p class="subtitle">Press the button and feel the warmth<br>from across the distance 🌍💕</p>
+
+  <div class="hug-btn-wrap">
+    <div class="ring" id="r1"></div>
+    <div class="ring" id="r2"></div>
+    <div class="ring" id="r3"></div>
+    <button class="hug-btn" id="hugBtn" onclick="sendHug()">🤗</button>
+  </div>
+
+  <div class="msg-area">
+    <p class="msg" id="hugMsg">Press for a hug!</p>
+  </div>
+  <p class="hint">Every press sends a real hug through the screen ✨</p>
+</div>
+
+<script>
+let hugCount = 0;
+const canvas = document.getElementById('hugCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+const MESSAGES = [
+  "Wrapped in warmth, just for you 🌸",
+  "Consider yourself hugged!! 🤗💕",
+  "From me to you, across every mile 🌍❤️",
+  "You are so loved, Yaya 🥹",
+  "Big squeeze! You deserve this 💖",
+  "Sending all my warmth right now 🔥🫂",
+  "You're not alone, I'm right here 💌",
+  "This hug has NO expiration date 🎁",
+  "I wish I could hug you for real 😭💕",
+  "Consider this hug loading... ████ 100% 🤗",
+  "Hug delivered. Signature required: 💋",
+  "Error 404: Distance not found 💕",
+];
+
+let msgIdx = 0;
+let particles = [];
+
+function sendHug() {
+  hugCount++;
+  document.getElementById('hugCount').textContent = hugCount;
+
+  // Button squish
+  const btn = document.getElementById('hugBtn');
+  btn.classList.remove('squish');
+  void btn.offsetWidth;
+  btn.classList.add('squish');
+
+  // Flash
+  const flash = document.getElementById('warmFlash');
+  flash.classList.add('flash');
+  setTimeout(() => flash.classList.remove('flash'), 200);
+
+  // Message
+  const msgEl = document.getElementById('hugMsg');
+  msgEl.classList.remove('show');
+  setTimeout(() => {
+    msgEl.textContent = MESSAGES[msgIdx % MESSAGES.length];
+    msgEl.classList.add('show');
+    msgIdx++;
+  }, 150);
+
+  // Floating emojis
+  const emojis = ['🤗','💕','🌸','✨','💖','🫂','💗','⭐'];
+  for (let i = 0; i < 6; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'floaty';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      const rect = btn.getBoundingClientRect();
+      el.style.left = (rect.left + rect.width/2 + (Math.random()-0.5)*100) + 'px';
+      el.style.top = (rect.top + (Math.random()-0.5)*40) + 'px';
+      el.style.fontSize = (1.5 + Math.random()) + 'rem';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2000);
+    }, i * 60);
+  }
+
+  // Canvas heart burst
+  const cx = canvas.width/2, cy = canvas.height/2;
+  for (let i = 0; i < 40; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 2 + Math.random() * 6;
+    particles.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 3,
+      size: 8 + Math.random() * 12,
+      color: ['#ff6b8a','#ffb347','#ff8c69','#ff4d8d','#ffe066'][Math.floor(Math.random()*5)],
+      life: 1,
+      decay: 0.018 + Math.random()*0.015,
+      emoji: Math.random() > 0.6 ? '💖' : null,
+    });
+  }
+  if (!animRunning) animLoop();
+}
+
+let animRunning = false;
+function animLoop() {
+  animRunning = true;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles = particles.filter(p => p.life > 0);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.life -= p.decay;
+    ctx.globalAlpha = p.life;
+    if (p.emoji) {
+      ctx.font = `${p.size * 1.5}px serif`;
+      ctx.fillText(p.emoji, p.x, p.y);
+    } else {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  });
+  if (particles.length > 0) requestAnimationFrame(animLoop);
+  else animRunning = false;
+}
+
+// Show initial message
+setTimeout(() => {
+  const m = document.getElementById('hugMsg');
+  m.textContent = 'Press the button for a hug! 🤗';
+  m.classList.add('show');
+}, 500);
+</script>
+</body>
+</html>
